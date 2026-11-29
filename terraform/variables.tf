@@ -51,6 +51,7 @@ variable "kubernetes_version" {
 variable "cluster_endpoint_public_access_cidrs" {
   description = "CIDR blocks allowed to access the public EKS API endpoint"
   type        = list(string)
+  default     = ["102.88.166.196/32"]
 }
 
 variable "alb_domain_name" {
