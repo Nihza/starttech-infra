@@ -1,0 +1,35 @@
+
+# AWS Configuration
+aws_region  = "us-east-1"
+project_name = "starttech"
+environment  = "dev"
+
+# Networking Configuration
+vpc_cidr = "10.0.0.0/16"
+
+public_subnets = [
+  "10.0.1.0/24",
+  "10.0.2.0/24"
+]
+
+private_subnets = [
+  "10.0.11.0/24",
+  "10.0.12.0/24"
+]
+
+# EKS Configuration
+cluster_name       = "starttech-cluster"
+kubernetes_version = "1.34"
+
+# EKS API Endpoint Access
+# Replace with your trusted public IP address before deployment.
+# Example: ["203.0.113.10/32"]
+cluster_endpoint_public_access_cidrs = ["YOUR_PUBLIC_IP/32"]
+
+alb_domain_name = null
+
+github_oidc_subject = "repo:username@owner_id/repo_name@repo_id:ref:refs/heads/main"
+
+terraform_state_bucket_arn = "arn:aws:s3:::starttech-terraform-stat"
+
+terraform_github_oidc_subject = "repo:username@owner_id/repo_name@repo_id:ref:refs/heads/main"
