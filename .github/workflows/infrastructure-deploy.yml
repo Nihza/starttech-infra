@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   terraform:
-    name: Validate and Deploy Infrastructure
+    name: Validate and Plan Infrastructure
     runs-on: ubuntu-latest
 
     env:
@@ -26,6 +26,7 @@ jobs:
       TF_VAR_terraform_state_bucket_arn: ${{ vars.TF_VAR_TERRAFORM_STATE_BUCKET_ARN }}
       TF_VAR_cluster_endpoint_public_access_cidrs: '["102.88.166.196/32"]'
       TF_VAR_alb_domain_name: ${{ vars.TF_VAR_ALB_DOMAIN_NAME }}
+      TF_VAR_kubernetes_version: "1.34"
 
     defaults:
       run:
@@ -58,6 +59,7 @@ jobs:
       - name: Terraform Plan
         run: terraform plan -out=tfplan
 
+      # Temporarily disabled while verifying infrastructure state.
       - name: Terraform Apply
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: false
         run: terraform apply -auto-approve tfplan
