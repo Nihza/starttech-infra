@@ -35,3 +35,9 @@ variable "github_runner_secret_arn" {
   description = "ARN of the GitHub App credentials in AWS Secrets Manager"
   type        = string
 }
+
+variable "kubectl_version" {
+  description = "Kubectl version installed on the GitHub Actions runner"
+  type        = string
+  default     = "1.34"
+}

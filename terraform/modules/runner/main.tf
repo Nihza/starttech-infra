@@ -152,7 +152,7 @@ resource "aws_instance" "runner" {
 
   # 2. Install kubectl
   curl -fsSLo /usr/local/bin/kubectl \
-    https://dl.k8s.io/release/v${var.kubernetes_version}.0/bin/linux/amd64/kubectl
+    https://dl.k8s.io/release/v${var.kubectl_version}.0/bin/linux/amd64/kubectl
 
   chmod +x /usr/local/bin/kubectl
 

@@ -151,6 +151,8 @@ module "runner" {
 
   kubernetes_version = var.kubernetes_version
 
+  kubectl_version = "1.34"
+
   github_runner_secret_arn = "arn:aws:secretsmanager:us-east-1:252556588618:secret:starttech/github-runner-app-cHzeab"
 
   common_tags = local.common_tags
